@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Patient Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/premium-ui.css') }}">
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-dark bg-primary">
+
+<div class="container-fluid">
+
+<h3 class="text-white">
+🏥 Hospital Management System
+</h3>
+
+<a href="{{ url_for('logout') }}" class="btn btn-light">
+Logout
+</a>
+
+</div>
+
+</nav>
+
+<div class="container mt-5">
+
+<h2 class="text-center mb-4">
+
+Welcome {{ session['username'] }}
+
+</h2>
+
+<div class="row">
+
+<!-- Book Appointment -->
+
+<div class="col-md-4 mb-4">
+
+<div class="card shadow">
+
+<div class="card-body text-center">
+
+<h4>📅</h4>
+
+<h5>Book Appointment</h5>
+
+<p>Book your doctor appointment.</p>
+
+<a href="{{ url_for('book_appointment') }}"
+class="btn btn-primary">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- View Appointment -->
+
+<div class="col-md-4 mb-4">
+
+<div class="card shadow">
+
+<div class="card-body text-center">
+
+<h4>📋</h4>
+
+<h5>View Appointment</h5>
+
+<p>Check your appointment details.</p>
+
+<a href="{{ url_for('view_appointment') }}"
+class="btn btn-success">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Appointment Status -->
+
+<div class="col-md-4 mb-4">
+
+<div class="card shadow">
+
+<div class="card-body text-center">
+
+<h4>⏳</h4>
+
+<h5>Status</h5>
+
+<p>View appointment status.</p>
+
+<a href="{{ url_for('appointment_status') }}"
+class="btn btn-warning">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Bill -->
+
+<div class="col-md-6 mb-4">
+
+<div class="card shadow">
+
+<div class="card-body text-center">
+
+<h4>💰</h4>
+
+<h5>View Bill</h5>
+
+<p>See your hospital bill.</p>
+
+<a href="{{ url_for('bill') }}"
+class="btn btn-info">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Prescription -->
+
+<div class="col-md-6 mb-4">
+
+<div class="card shadow">
+
+<div class="card-body text-center">
+
+<h4>💊</h4>
+
+<h5>Prescription</h5>
+
+<p>View prescribed medicines.</p>
+
+<a href="{{ url_for('prescription') }}"
+class="btn btn-danger">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

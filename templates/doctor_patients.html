@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Doctor - Patients</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/premium-ui.css') }}">
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+<div class="card shadow">
+
+<div class="card-header bg-success text-white">
+
+<h2 class="text-center">
+
+Patient Details
+
+</h2>
+
+</div>
+
+<div class="card-body">
+
+{% if patients %}
+
+<table class="table table-bordered table-hover">
+
+<thead class="table-success">
+
+<tr>
+
+<th>Patient ID</th>
+<th>Name</th>
+<th>Age</th>
+<th>Gender</th>
+<th>Mobile</th>
+<th>Address</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for patient in patients %}
+
+<tr>
+
+<td>{{ patient.patient_id }}</td>
+<td>{{ patient.username }}</td>
+<td>{{ patient.age }}</td>
+<td>{{ patient.sex }}</td>
+<td>{{ patient.mobile }}</td>
+<td>{{ patient.address }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% else %}
+
+<div class="alert alert-warning text-center">
+
+No Patients Found.
+
+</div>
+
+{% endif %}
+
+<a href="{{ url_for('doctor_dashboard') }}"
+class="btn btn-secondary">
+
+Back to Dashboard
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
