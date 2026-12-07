@@ -1,0 +1,5 @@
+DB_HOST = "localhost"
+DB_USER = "root"
+DB_PASSWORD = "Vinitha@2007"
+DB_NAME = "hospital_management"
+SECRET_KEY = "hospital_management_secret_key"
